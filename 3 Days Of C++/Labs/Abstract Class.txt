@@ -1,0 +1,42 @@
+Objective
+To implement an object-oriented solution using a Pure Abstract Class (Interface) to model different types of vehicles, ensuring all vehicles adhere to a common operational contract. This exercise demonstrates the principles of polymorphism and the separation of interface from implementation.
+
+Part 1: Defining the Interface (The Contract)
+Create a C++ class named IDrivable that serves as the interface. This class must be a Pure Abstract Class and cannot be instantiated.
+
+Mandatory Methods (Pure Virtual Functions):
+
+startEngine(): Reports how the specific vehicle starts.
+
+accelerate(int speed): Reports how the vehicle accelerates to a given speed.
+
+brake(): Reports how the specific vehicle applies its brakes.
+
+Destructor: Include a virtual destructor for safe polymorphic memory management.
+
+Constraint: The IDrivable class must not contain any data members.
+
+Part 2: Creating Concrete Implementations
+Create two distinct concrete classes that inherit from IDrivable. Each class must provide a unique implementation for all the methods defined in the interface.
+
+Sedan Class: Represents a standard passenger car. Implement its methods with details specific to a typical car (e.g., turning a key, using disc brakes).
+
+Motorcycle Class: Represents a two-wheeled vehicle. Implement its methods with details specific to a motorcycle (e.g., pushing a button, twisting a throttle, using levers).
+
+Part 3: Testing with Polymorphism (The Dispatcher)
+In the main function, demonstrate the power of the interface using polymorphism.
+
+Dispatcher Function: Create a standalone function, dispatchVehicle(IDrivable* vehicle), that takes a pointer to the base interface (IDrivable*) as its argument.
+
+Execution: Inside this function, sequentially call startEngine(), accelerate(75), and brake() using the input pointer.
+
+Demonstration:
+
+Create objects of both Sedan and Motorcycle.
+
+Call dispatchVehicle() once with the address of the Sedan object.
+
+Call dispatchVehicle() once with the address of the Motorcycle object.
+
+Expected Outcome
+The single dispatchVehicle function must execute the correct, specific method defined in the derived class, proving that the program is using Run-time Polymorphism to fulfill the IDrivable contract.

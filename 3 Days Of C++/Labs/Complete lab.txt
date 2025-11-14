@@ -1,0 +1,23 @@
+Lab Exercise: Automobile Manufacturing & Dispatch System
+Problem Statement: The Vehicle Manufacturing Line
+A major automobile manufacturer needs a C++ system to manage its vehicle production line, ensure quality control, and prepare vehicles for dispatch. The system must strictly enforce OOP principles.
+
+Core Class (Vehicle): Create a Vehicle base class to manage core properties.
+
+It must have a default constructor, a parameterized constructor, and an explicit constructor for single-value initialization.
+
+It must demonstrate Encapsulation by making all data members private and providing public Getters and Setters (which must perform input validation).
+
+Inheritance Structure: Design a Multilevel Inheritance structure:
+
+Level 1 (Vehicle): Base class with core properties (e.g., chassisNumber, assemblyYear).
+
+Level 2 (Car): Inherits publicly from Vehicle. Adds car-specific data (e.g., seatingCapacity).
+
+Level 3 (Sedan): Inherits publicly from Car. Adds a specific feature (e.g., hasSunroof).
+
+Engine Interface (IEngine): Define an Interface (Pure Abstract Class) named IEngine that includes a mandatory start() method and a virtual destructor. Create two concrete implementations: GasolineEngine and ElectricEngine.
+
+Polymorphism: The Car class must contain a method, runDiagnostics(), that accepts a pointer to the IEngine interface. This method must call the engine's start() method polymorphically.
+
+Bonus: Access Control: Create a separate class, QualityControl, that inherits privately from Vehicle just to test access rules within its own methods.

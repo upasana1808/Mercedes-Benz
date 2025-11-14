@@ -1,0 +1,28 @@
+#include <iostream>
+#include <string>
+
+class Person
+{
+private:
+    std::string dress;
+public:
+    Person(std::string d) : dress(d) {
+        std::cout << "Person created with dress: " << dress << std::endl;
+    }
+    friend std::string personFriend(Person& p);
+};
+std::string personFriend(Person& p)
+{
+    return "I can wear my friend's dress: " + p.dress;
+}
+
+int main()
+{
+    Person p1("T-Shirt");
+    Person p2("Jeans");
+
+    std::cout << personFriend(p1) << std::endl;
+    std::cout << personFriend(p2) << std::endl;
+
+    return 0;
+}   
